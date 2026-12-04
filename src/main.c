@@ -1,0 +1,176 @@
+/*
+ * 学生成绩管理系统（学习脚手架）
+ *
+ * 已实现：菜单主循环、文件加载/保存、添加成绩、列出成绩。
+ * 待完成：查询（精确/模糊）、修改、删除、排序、统计。
+ * 每个待完成函数里都有 TODO 提示，按 docs/learning-plan.md 的顺序补。
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_STUDENTS 500
+#define DATA_FILE "data.txt"
+
+typedef struct {
+    char id[20];      /* 学号 */
+    char name[30];    /* 姓名 */
+    int chinese;      /* 语文 */
+    int math;         /* 数学 */
+    int english;      /* 英语 */
+} Student;
+
+static Student students[MAX_STUDENTS];
+static int count = 0;
+
+static int total_score(const Student *s) {
+    return s->chinese + s->math + s->english;
+}
+
+/* 从文件加载数据。文件不存在时从空数据开始，不报错。 */
+static void load_data(void) {
+    FILE *fp = fopen(DATA_FILE, "r");
+    if (fp == NULL) {
+        return;
+    }
+    Student s;
+    while (count < MAX_STUDENTS &&
+           fscanf(fp, "%19s %29s %d %d %d", s.id, s.name,
+                  &s.chinese, &s.math, &s.english) == 5) {
+        students[count++] = s;
+    }
+    fclose(fp);
+}
+
+/* 把全部数据写回文件。 */
+static void save_data(void) {
+    FILE *fp = fopen(DATA_FILE, "w");
+    if (fp == NULL) {
+        printf("无法打开数据文件保存。\n");
+        return;
+    }
+    for (int i = 0; i < count; i++) {
+        fprintf(fp, "%s %s %d %d %d\n", students[i].id, students[i].name,
+                students[i].chinese, students[i].math, students[i].english);
+    }
+    fclose(fp);
+}
+
+/* 校验分数是否在 0-100 之间。 */
+static int valid_score(int score) {
+    return score >= 0 && score <= 100;
+}
+
+static void add_student(void) {
+    if (count >= MAX_STUDENTS) {
+        printf("学生人数已达上限。\n");
+        return;
+    }
+    Student s;
+    printf("学号：");
+    if (scanf("%19s", s.id) != 1) return;
+    printf("姓名：");
+    if (scanf("%29s", s.name) != 1) return;
+    printf("语文 数学 英语（空格分隔）：");
+    if (scanf("%d %d %d", &s.chinese, &s.math, &s.english) != 3) {
+        printf("输入格式不对，已取消。\n");
+        return;
+    }
+    if (!valid_score(s.chinese) || !valid_score(s.math) || !valid_score(s.english)) {
+        printf("分数必须在 0-100 之间，已取消。\n");
+        return;
+    }
+    /* TODO: 检查学号是否重复，重复时提示并取消添加。 */
+    students[count++] = s;
+    save_data();
+    printf("添加成功。\n");
+}
+
+static void list_students(void) {
+    if (count == 0) {
+        printf("暂无数据。\n");
+        return;
+    }
+    printf("%-12s %-10s %6s %6s %6s %6s\n", "学号", "姓名", "语文", "数学", "英语", "总分");
+    for (int i = 0; i < count; i++) {
+        printf("%-12s %-10s %6d %6d %6d %6d\n", students[i].id, students[i].name,
+               students[i].chinese, students[i].math, students[i].english,
+               total_score(&students[i]));
+    }
+}
+
+/* TODO: 按学号精确查询。遍历数组，strcmp 比较 id，找到后打印该生信息。 */
+static void search_by_id(void) {
+    printf("该功能待实现：按学号查询。\n");
+}
+
+/* TODO: 按姓名模糊查询。用 strstr 判断姓名是否包含输入的关键词。 */
+static void search_by_name(void) {
+    printf("该功能待实现：按姓名模糊查询。\n");
+}
+
+/* TODO: 修改成绩。先按学号找到学生，再重新输入三科分数并校验范围，最后 save_data()。 */
+static void modify_student(void) {
+    printf("该功能待实现：修改成绩。\n");
+}
+
+/* TODO: 删除成绩。找到下标后，把后面的元素依次前移覆盖，count--，最后 save_data()。 */
+static void delete_student(void) {
+    printf("该功能待实现：删除成绩。\n");
+}
+
+/* TODO: 按总分从高到低排序。用选择排序：每轮找出剩余元素中总分最高者并交换。 */
+static void sort_by_total(void) {
+    printf("该功能待实现：按总分排序。\n");
+}
+
+/* TODO: 统计。计算总分平均值，以及总分 >= 180 的人数占比（及格率）。 */
+static void show_statistics(void) {
+    printf("该功能待实现：成绩统计。\n");
+}
+
+static void print_menu(void) {
+    printf("\n===== 学生成绩管理系统 =====\n");
+    printf("1. 添加成绩\n");
+    printf("2. 列出全部成绩\n");
+    printf("3. 按学号查询\n");
+    printf("4. 按姓名模糊查询\n");
+    printf("5. 修改成绩\n");
+    printf("6. 删除成绩\n");
+    printf("7. 按总分排序\n");
+    printf("8. 成绩统计\n");
+    printf("0. 退出\n");
+    printf("请选择：");
+}
+
+int main(void) {
+    load_data();
+    int choice;
+    for (;;) {
+        print_menu();
+        if (scanf("%d", &choice) != 1) {
+            /* 输入了非数字：清掉这一行，重新显示菜单。 */
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF) {}
+            printf("请输入数字选项。\n");
+            continue;
+        }
+        switch (choice) {
+            case 1: add_student(); break;
+            case 2: list_students(); break;
+            case 3: search_by_id(); break;
+            case 4: search_by_name(); break;
+            case 5: modify_student(); break;
+            case 6: delete_student(); break;
+            case 7: sort_by_total(); break;
+            case 8: show_statistics(); break;
+            case 0:
+                save_data();
+                printf("已保存，再见。\n");
+                return 0;
+            default:
+                printf("选项不存在。\n");
+                break;
+        }
+    }
+}

@@ -1,1 +1,48 @@
-# student-grade-management-system
+# 学生成绩管理系统（C 语言课程项目）
+
+一个用 C 语言实现的学生成绩管理小程序，用来练习结构体数组、文件读写、排序与查找。
+
+## 功能清单
+
+- [x] 程序菜单与主循环
+- [x] 从文件加载成绩数据（`data.txt`）
+- [x] 添加学生成绩
+- [x] 列出全部成绩
+- [ ] 按学号精确查询
+- [ ] 按姓名模糊查询
+- [ ] 修改成绩
+- [ ] 删除成绩
+- [ ] 按总分排序（选择排序）
+- [ ] 统计平均分与及格率
+
+未勾选的功能在 `src/main.c` 里留了 TODO 位置，按 `docs/learning-plan.md` 一步步补完。
+
+## 编译与运行
+
+```bash
+gcc -Wall -Wextra -std=c11 -o grade_system src/main.c
+./grade_system
+```
+
+Windows 下可用 MinGW 或 Visual Studio 打开 `src/main.c` 编译运行。
+
+## 数据格式
+
+`data.txt` 每行一条记录：`学号 姓名 语文 数学 英语`，例如：
+
+```text
+2026001 张三 88 92 85
+2026002 李四 76 81 90
+```
+
+## 目录结构
+
+```text
+src/main.c            主程序
+tests/smoke_test.sh   编译与冒烟测试脚本
+docs/learning-plan.md 分步完成计划
+```
+
+## 学习记录
+
+每完成一个功能就提交一次代码，提交信息写清做了什么，例如 `feat: add exact search by student id`。
