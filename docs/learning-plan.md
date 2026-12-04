@@ -22,7 +22,7 @@
 实现 `modify_student` 和 `delete_student`。修改后校验分数范围；删除时把后面的元素前移。两个操作结束都要 `save_data()`。
 提交信息：`feat: add modify and delete`
 
-## 第 5 步：选择排序
+## 第 5 步：选择排序（已完成）
 
 实现 `sort_by_total`：选择排序按总分从高到低排，排完调用 `list_students` 展示。
 提交信息：`feat: sort students by total score`

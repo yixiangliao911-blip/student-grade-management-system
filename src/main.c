@@ -203,9 +203,28 @@ static void delete_student(void) {
     printf("删除成功。\n");
 }
 
-/* TODO: 按总分从高到低排序。用选择排序：每轮找出剩余元素中总分最高者并交换。 */
+/* 按总分从高到低排序（选择排序）：每轮找出剩余元素中总分最高者，与本轮位置交换。 */
 static void sort_by_total(void) {
-    printf("该功能待实现：按总分排序。\n");
+    if (count == 0) {
+        printf("暂无数据。\n");
+        return;
+    }
+    for (int i = 0; i < count - 1; i++) {
+        int max_idx = i;
+        for (int j = i + 1; j < count; j++) {
+            if (total_score(&students[j]) > total_score(&students[max_idx])) {
+                max_idx = j;
+            }
+        }
+        if (max_idx != i) {
+            Student tmp = students[i];
+            students[i] = students[max_idx];
+            students[max_idx] = tmp;
+        }
+    }
+    save_data();
+    printf("已按总分从高到低排序：\n");
+    list_students();
 }
 
 /* TODO: 统计。计算总分平均值，以及总分 >= 180 的人数占比（及格率）。 */
