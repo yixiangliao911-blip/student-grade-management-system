@@ -27,7 +27,7 @@
 实现 `sort_by_total`：选择排序按总分从高到低排，排完调用 `list_students` 展示。
 提交信息：`feat: sort students by total score`
 
-## 第 6 步：统计
+## 第 6 步：统计（已完成）
 
 实现 `show_statistics`：平均总分、最高分、最低分、及格率（总分 >= 180）。
 提交信息：`feat: add score statistics`

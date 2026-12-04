@@ -227,9 +227,35 @@ static void sort_by_total(void) {
     list_students();
 }
 
-/* TODO: 统计。计算总分平均值，以及总分 >= 180 的人数占比（及格率）。 */
+/* 统计：平均总分、各科平均分、最高/最低总分（及对应学生）、及格率（总分 >= 180）。 */
 static void show_statistics(void) {
-    printf("该功能待实现：成绩统计。\n");
+    if (count == 0) {
+        printf("暂无数据。\n");
+        return;
+    }
+    int sum_total = 0, sum_chinese = 0, sum_math = 0, sum_english = 0;
+    int max_idx = 0, min_idx = 0, pass_count = 0;
+    for (int i = 0; i < count; i++) {
+        int total = total_score(&students[i]);
+        sum_total += total;
+        sum_chinese += students[i].chinese;
+        sum_math += students[i].math;
+        sum_english += students[i].english;
+        if (total > total_score(&students[max_idx])) max_idx = i;
+        if (total < total_score(&students[min_idx])) min_idx = i;
+        if (total >= 180) pass_count++;
+    }
+    printf("学生人数：%d\n", count);
+    printf("平均总分：%.2f\n", (double)sum_total / count);
+    printf("各科平均分：语文 %.2f 数学 %.2f 英语 %.2f\n",
+           (double)sum_chinese / count, (double)sum_math / count,
+           (double)sum_english / count);
+    printf("最高总分：%d（%s %s）\n", total_score(&students[max_idx]),
+           students[max_idx].id, students[max_idx].name);
+    printf("最低总分：%d（%s %s）\n", total_score(&students[min_idx]),
+           students[min_idx].id, students[min_idx].name);
+    printf("及格人数（总分 >= 180）：%d，及格率：%.1f%%\n",
+           pass_count, 100.0 * pass_count / count);
 }
 
 static void print_menu(void) {
