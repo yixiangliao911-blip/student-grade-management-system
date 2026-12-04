@@ -105,9 +105,21 @@ static void list_students(void) {
     }
 }
 
-/* TODO: 按学号精确查询。遍历数组，strcmp 比较 id，找到后打印该生信息。 */
+/* 按学号精确查询：遍历数组用 strcmp 比较 id，找到打印完整信息，找不到给出提示。 */
 static void search_by_id(void) {
-    printf("该功能待实现：按学号查询。\n");
+    char id[20];
+    printf("要查询的学号：");
+    if (scanf("%19s", id) != 1) return;
+    for (int i = 0; i < count; i++) {
+        if (strcmp(students[i].id, id) == 0) {
+            printf("%-12s %-10s %6s %6s %6s %6s\n", "学号", "姓名", "语文", "数学", "英语", "总分");
+            printf("%-12s %-10s %6d %6d %6d %6d\n", students[i].id, students[i].name,
+                   students[i].chinese, students[i].math, students[i].english,
+                   total_score(&students[i]));
+            return;
+        }
+    }
+    printf("未找到学号为 %s 的学生。\n", id);
 }
 
 /* TODO: 按姓名模糊查询。用 strstr 判断姓名是否包含输入的关键词。 */

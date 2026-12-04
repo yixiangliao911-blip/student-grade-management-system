@@ -7,7 +7,7 @@
 在 `add_student` 里补上学号重复检查。遍历已有学生，学号相同就提示并取消。
 提交信息：`feat: reject duplicate student id`
 
-## 第 2 步：按学号精确查询
+## 第 2 步：按学号精确查询（已完成）
 
 实现 `search_by_id`：输入学号，遍历比较，找到打印完整信息，找不到给出提示。
 提交信息：`feat: add exact search by student id`
