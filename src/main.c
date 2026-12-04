@@ -122,9 +122,28 @@ static void search_by_id(void) {
     printf("未找到学号为 %s 的学生。\n", id);
 }
 
-/* TODO: 按姓名模糊查询。用 strstr 判断姓名是否包含输入的关键词。 */
+/* 按姓名模糊查询：用 strstr 判断姓名是否包含关键词，打印所有匹配结果。 */
 static void search_by_name(void) {
-    printf("该功能待实现：按姓名模糊查询。\n");
+    char keyword[30];
+    printf("姓名关键词：");
+    if (scanf("%29s", keyword) != 1) return;
+    int found = 0;
+    for (int i = 0; i < count; i++) {
+        if (strstr(students[i].name, keyword) != NULL) {
+            if (found == 0) {
+                printf("%-12s %-10s %6s %6s %6s %6s\n", "学号", "姓名", "语文", "数学", "英语", "总分");
+            }
+            printf("%-12s %-10s %6d %6d %6d %6d\n", students[i].id, students[i].name,
+                   students[i].chinese, students[i].math, students[i].english,
+                   total_score(&students[i]));
+            found++;
+        }
+    }
+    if (found == 0) {
+        printf("未找到姓名包含“%s”的学生。\n", keyword);
+    } else {
+        printf("共找到 %d 名学生。\n", found);
+    }
 }
 
 /* TODO: 修改成绩。先按学号找到学生，再重新输入三科分数并校验范围，最后 save_data()。 */

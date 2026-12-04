@@ -12,7 +12,7 @@
 实现 `search_by_id`：输入学号，遍历比较，找到打印完整信息，找不到给出提示。
 提交信息：`feat: add exact search by student id`
 
-## 第 3 步：按姓名模糊查询
+## 第 3 步：按姓名模糊查询（已完成）
 
 实现 `search_by_name`：用 `strstr` 判断姓名是否包含关键词，打印所有匹配结果。
 提交信息：`feat: add fuzzy search by name`
