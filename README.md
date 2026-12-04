@@ -16,7 +16,7 @@
 - [x] 按总分排序（选择排序）
 - [x] 统计平均分与及格率
 
-未勾选的功能在 `src/main.c` 里留了 TODO 位置，按 `docs/learning-plan.md` 一步步补完。
+全部功能已完成，开发过程按 `docs/learning-plan.md` 分七步推进，每步一次提交，可在提交历史中查看。
 
 ## 编译与运行
 
@@ -39,9 +39,18 @@ Windows 下可用 MinGW 或 Visual Studio 打开 `src/main.c` 编译运行。
 ## 目录结构
 
 ```text
-src/main.c            主程序
-tests/smoke_test.sh   编译与冒烟测试脚本
-docs/learning-plan.md 分步完成计划
+src/main.c              主程序
+tests/smoke_test.sh     编译与冒烟测试脚本
+tests/run_all_tests.sh  全量回归测试（20 项检查）
+docs/learning-plan.md   分步完成计划
+docs/test-cases.md      测试用例与结果
+```
+
+## 测试
+
+```bash
+bash tests/run_all_tests.sh   # 全量回归测试：正常、边界、非法输入
+bash tests/smoke_test.sh      # 冒烟测试：编译 + 添加 + 列出
 ```
 
 ## 学习记录

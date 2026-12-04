@@ -32,7 +32,7 @@
 实现 `show_statistics`：平均总分、最高分、最低分、及格率（总分 >= 180）。
 提交信息：`feat: add score statistics`
 
-## 第 7 步：测试与文档
+## 第 7 步：测试与文档（已完成）
 
 给每个功能准备 2-3 组测试输入（正常、边界、非法输入），把结果写进 README 的功能清单，全部打勾。
 提交信息：`test: add manual test cases and finish README`
