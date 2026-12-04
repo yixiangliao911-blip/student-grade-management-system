@@ -17,7 +17,7 @@
 实现 `search_by_name`：用 `strstr` 判断姓名是否包含关键词，打印所有匹配结果。
 提交信息：`feat: add fuzzy search by name`
 
-## 第 4 步：修改与删除
+## 第 4 步：修改与删除（已完成）
 
 实现 `modify_student` 和 `delete_student`。修改后校验分数范围；删除时把后面的元素前移。两个操作结束都要 `save_data()`。
 提交信息：`feat: add modify and delete`

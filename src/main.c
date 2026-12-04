@@ -146,14 +146,61 @@ static void search_by_name(void) {
     }
 }
 
-/* TODO: 修改成绩。先按学号找到学生，再重新输入三科分数并校验范围，最后 save_data()。 */
-static void modify_student(void) {
-    printf("该功能待实现：修改成绩。\n");
+/* 按学号找下标：找到返回下标，找不到返回 -1。修改和删除共用。 */
+static int find_by_id(const char *id) {
+    for (int i = 0; i < count; i++) {
+        if (strcmp(students[i].id, id) == 0) {
+            return i;
+        }
+    }
+    return -1;
 }
 
-/* TODO: 删除成绩。找到下标后，把后面的元素依次前移覆盖，count--，最后 save_data()。 */
+/* 修改成绩：先按学号找到学生，再重新输入三科分数并校验范围，最后 save_data()。 */
+static void modify_student(void) {
+    char id[20];
+    printf("要修改的学号：");
+    if (scanf("%19s", id) != 1) return;
+    int idx = find_by_id(id);
+    if (idx < 0) {
+        printf("未找到学号为 %s 的学生。\n", id);
+        return;
+    }
+    printf("当前成绩：语文 %d 数学 %d 英语 %d\n",
+           students[idx].chinese, students[idx].math, students[idx].english);
+    int chinese, math, english;
+    printf("新的语文 数学 英语（空格分隔）：");
+    if (scanf("%d %d %d", &chinese, &math, &english) != 3) {
+        printf("输入格式不对，已取消。\n");
+        return;
+    }
+    if (!valid_score(chinese) || !valid_score(math) || !valid_score(english)) {
+        printf("分数必须在 0-100 之间，已取消。\n");
+        return;
+    }
+    students[idx].chinese = chinese;
+    students[idx].math = math;
+    students[idx].english = english;
+    save_data();
+    printf("修改成功。\n");
+}
+
+/* 删除成绩：找到下标后，把后面的元素依次前移覆盖，count--，最后 save_data()。 */
 static void delete_student(void) {
-    printf("该功能待实现：删除成绩。\n");
+    char id[20];
+    printf("要删除的学号：");
+    if (scanf("%19s", id) != 1) return;
+    int idx = find_by_id(id);
+    if (idx < 0) {
+        printf("未找到学号为 %s 的学生。\n", id);
+        return;
+    }
+    for (int i = idx; i < count - 1; i++) {
+        students[i] = students[i + 1];
+    }
+    count--;
+    save_data();
+    printf("删除成功。\n");
 }
 
 /* TODO: 按总分从高到低排序。用选择排序：每轮找出剩余元素中总分最高者并交换。 */
