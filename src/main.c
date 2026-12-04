@@ -80,7 +80,13 @@ static void add_student(void) {
         printf("分数必须在 0-100 之间，已取消。\n");
         return;
     }
-    /* TODO: 检查学号是否重复，重复时提示并取消添加。 */
+    /* 检查学号是否重复：遍历已有学生，学号相同则提示并取消添加。 */
+    for (int i = 0; i < count; i++) {
+        if (strcmp(students[i].id, s.id) == 0) {
+            printf("学号已存在，添加取消。\n");
+            return;
+        }
+    }
     students[count++] = s;
     save_data();
     printf("添加成功。\n");
